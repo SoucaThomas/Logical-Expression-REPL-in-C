@@ -25,16 +25,9 @@ typedef struct {
     int source_length;
 } Lexer;
 
-// Create a new lexer
 Lexer* lexer_create(const char* source);
-
-// Get the next token from the lexer
 Token lexer_next_token(Lexer* lexer);
-
-// Destroy the lexer and free memory
 void lexer_destroy(Lexer* lexer);
-
-// Free token value memory
 void token_destroy(Token* token);
 
 #endif  // LEXER_H
