@@ -10,10 +10,10 @@ LEXER_DIR = $(SRC_DIR)/lexer
 PARSER_DIR = $(SRC_DIR)/parser
 
 # Source files
-SRCS = $(LEXER_DIR)/lexer.c $(PARSER_DIR)/parser.c
+SRCS = $(SRC_DIR)/main.c $(LEXER_DIR)/lexer.c $(PARSER_DIR)/parser.c
 
 # Object files (in build directory)
-OBJS = $(BUILD_DIR)/lexer.o $(BUILD_DIR)/parser.o
+OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/lexer.o $(BUILD_DIR)/parser.o
 
 # Output executable
 TARGET = $(BUILD_DIR)/program
@@ -36,6 +36,10 @@ $(BUILD_DIR)/lexer.o: $(LEXER_DIR)/lexer.c
 # Compile parser.c
 $(BUILD_DIR)/parser.o: $(PARSER_DIR)/parser.c
 	$(CC) $(CFLAGS) -c $(PARSER_DIR)/parser.c -o $(BUILD_DIR)/parser.o
+
+# Compile main.c
+$(BUILD_DIR)/main.o: $(SRC_DIR)/main.c
+	$(CC) $(CFLAGS) -c $(SRC_DIR)/main.c -o $(BUILD_DIR)/main.o
 
 # Run the program
 run: $(TARGET)
